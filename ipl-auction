@@ -1,0 +1,110 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { StadiumLogo } from "@/components/auction/StadiumLogo";
+import { TopMenu } from "@/components/TopMenu";
+import { ParticipateDialog } from "@/components/ParticipateDialog";
+import { TEAMS } from "@/lib/teams";
+
+const Index = () => {
+  return (
+    <div className="relative min-h-screen overflow-hidden">
+      {/* Spotlight glow */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-spotlight" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl animate-spotlight" />
+
+      <header className="container relative z-10 flex items-center justify-between py-6">
+        <StadiumLogo />
+        <div className="flex items-center gap-3">
+          <div className="hidden font-mono text-xs text-muted-foreground sm:block">
+            LIVE • ON-AIR • PREMIUM BROADCAST
+          </div>
+          <TopMenu />
+        </div>
+      </header>
+
+      <main className="container relative z-10 flex flex-col items-center pt-16 pb-24 text-center">
+        {/* Marquee */}
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/50 px-4 py-1.5 backdrop-blur">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-destructive" />
+          </span>
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
+            Real-time bidding • Up to 10 friends
+          </span>
+        </div>
+
+        <h1 className="font-display text-7xl leading-[0.9] tracking-tight sm:text-8xl md:text-[10rem]">
+          THE
+          <br />
+          <span className="text-gradient-gold ticker-glow">AUCTION</span>
+          <br />
+          IS LIVE
+        </h1>
+
+        <p className="mt-8 max-w-xl text-lg text-muted-foreground">
+          Build your dream IPL squad with friends. Pick a franchise, get ₹100 Cr,
+          and outbid the rivals before the hammer drops.
+        </p>
+
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+          <Button asChild size="lg" className="h-14 bg-gradient-gold px-8 text-lg font-bold text-primary-foreground shadow-gold hover:opacity-90">
+            <Link to="/lobby?mode=create">🎙️ Host an Auction</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="h-14 border-2 px-8 text-lg font-bold">
+            <Link to="/lobby?mode=join">🎟️ Join with Code</Link>
+          </Button>
+          <Button asChild size="lg" variant="secondary" className="h-14 px-8 text-lg font-bold">
+            <Link to="/solo">🤖 Solo vs Bots</Link>
+          </Button>
+          <ParticipateDialog />
+        </div>
+
+        {/* Teams strip */}
+        <div className="mt-20 w-full">
+          <div className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
+            All 10 Franchises Available
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {TEAMS.map((t) => (
+              <div
+                key={t.code}
+                className="rounded-md px-3 py-2 font-display text-sm shadow-card"
+                style={{ backgroundColor: `hsl(var(${t.bgVar}))`, color: `hsl(var(${t.fgVar}))` }}
+              >
+                <span className="mr-1.5">{t.emoji}</span>
+                {t.code}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Stats grid */}
+        <div className="mt-16 grid w-full max-w-3xl grid-cols-3 gap-4">
+          <Stat label="Players in pool" value="230+" />
+          <Stat label="Starting purse" value="₹100Cr" />
+          <Stat label="Bid timer" value="12s" />
+        </div>
+      </main>
+
+      <footer className="container relative z-10 pb-6 text-center">
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+          Fan-made tribute • Not affiliated with the BCCI or IPL
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border bg-gradient-card p-4 shadow-card">
+      <div className="font-display text-3xl text-gradient-gold">{value}</div>
+      <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+export default Index;
